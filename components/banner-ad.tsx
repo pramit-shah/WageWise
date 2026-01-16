@@ -1,18 +1,32 @@
 import { Platform, View } from "react-native";
-import { BannerAd, BannerAdSize, TestIds } from "react-native-google-mobile-ads";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+// Conditionally import AdMob only on native platforms
+let BannerAd: any;
+let BannerAdSize: any;
+let TestIds: any;
+
+if (Platform.OS !== "web") {
+  const admob = require("react-native-google-mobile-ads");
+  BannerAd = admob.BannerAd;
+  BannerAdSize = admob.BannerAdSize;
+  TestIds = admob.TestIds;
+}
 
 interface BannerAdComponentProps {
   position?: "top" | "bottom";
 }
 
 // Test ad unit IDs (replace with your real IDs after setting up AdMob account)
-const adUnitId = __DEV__
-  ? TestIds.ADAPTIVE_BANNER
-  : Platform.select({
-      ios: "ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY",
-      android: "ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY",
-    }) || TestIds.ADAPTIVE_BANNER;
+const getAdUnitId = () => {
+  if (Platform.OS === "web" || !TestIds) return "";
+  return __DEV__
+    ? TestIds.ADAPTIVE_BANNER
+    : Platform.select({
+        ios: "ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY",
+        android: "ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY",
+      }) || TestIds.ADAPTIVE_BANNER;
+};
 
 export function BannerAdComponent({ position = "bottom" }: BannerAdComponentProps) {
   const insets = useSafeAreaInsets();
@@ -32,7 +46,7 @@ export function BannerAdComponent({ position = "bottom" }: BannerAdComponentProp
       }}
     >
       <BannerAd
-        unitId={adUnitId}
+        unitId={getAdUnitId()}
         size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
         requestOptions={{
           requestNonPersonalizedAdsOnly: false,

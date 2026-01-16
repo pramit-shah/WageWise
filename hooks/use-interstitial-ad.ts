@@ -1,20 +1,30 @@
 import { useEffect, useState } from "react";
 import { Platform } from "react-native";
-import {
-  InterstitialAd,
-  AdEventType,
-  TestIds,
-} from "react-native-google-mobile-ads";
+
+// Conditionally import AdMob only on native platforms
+let InterstitialAd: any;
+let AdEventType: any;
+let TestIds: any;
+
+if (Platform.OS !== "web") {
+  const admob = require("react-native-google-mobile-ads");
+  InterstitialAd = admob.InterstitialAd;
+  AdEventType = admob.AdEventType;
+  TestIds = admob.TestIds;
+}
 
 // Test ad unit IDs (replace with your real IDs after setting up AdMob account)
-const adUnitId = __DEV__
-  ? TestIds.INTERSTITIAL
-  : Platform.select({
-      ios: "ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY",
-      android: "ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY",
-    }) || TestIds.INTERSTITIAL;
+const getAdUnitId = () => {
+  if (Platform.OS === "web" || !TestIds) return "";
+  return __DEV__
+    ? TestIds.INTERSTITIAL
+    : Platform.select({
+        ios: "ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY",
+        android: "ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY",
+      }) || TestIds.INTERSTITIAL;
+};
 
-let interstitialAd: InterstitialAd | null = null;
+let interstitialAd: any = null;
 
 export function useInterstitialAd() {
   const [loaded, setLoaded] = useState(false);
@@ -27,7 +37,7 @@ export function useInterstitialAd() {
     }
 
     // Create interstitial ad instance
-    interstitialAd = InterstitialAd.createForAdRequest(adUnitId, {
+    interstitialAd = InterstitialAd.createForAdRequest(getAdUnitId(), {
       requestNonPersonalizedAdsOnly: false,
     });
 
