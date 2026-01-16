@@ -74,3 +74,10 @@
 - [x] Add interstitial ads after transactions
 - [x] Test ads in development mode
 - [x] Document AdMob setup instructions for user
+
+## Production AdMob Configuration
+- [x] Update app.config.ts with real AdMob App ID
+- [x] Update banner-ad.tsx with real Banner Ad Unit ID
+- [x] Update use-interstitial-ad.ts with real Interstitial Ad Unit ID
+- [ ] Create additional ad units for interstitial ads if needed
+- [ ] Test production ads in release build

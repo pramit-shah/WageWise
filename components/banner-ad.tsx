@@ -23,8 +23,8 @@ const getAdUnitId = () => {
   return __DEV__
     ? TestIds.ADAPTIVE_BANNER
     : Platform.select({
-        ios: "ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY",
-        android: "ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY",
+        ios: "ca-app-pub-4037933815727275/9828906403",
+        android: "ca-app-pub-4037933815727275/9828906403",
       }) || TestIds.ADAPTIVE_BANNER;
 };
 
