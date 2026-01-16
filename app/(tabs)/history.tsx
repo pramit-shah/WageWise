@@ -1,5 +1,6 @@
 import { Text, View, FlatList, Pressable, Alert, Platform } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
+import { BannerAdComponent } from "@/components/banner-ad";
 import { useColors } from "@/hooks/use-colors";
 import { useState, useEffect } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -269,6 +270,7 @@ export default function HistoryScreen() {
           showsVerticalScrollIndicator={false}
         />
       </View>
+      <BannerAdComponent position="bottom" />
     </ScreenContainer>
   );
 }

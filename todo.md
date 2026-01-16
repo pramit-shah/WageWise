@@ -60,6 +60,17 @@
 - [x] Ensure proper safe area handling
 
 ## Final Delivery
-- [ ] Create checkpoint for Android build
+- [x] Create checkpoint for Android build
 - [ ] Generate QR code for testing
 - [ ] Prepare download instructions for user
+
+## Ad Integration (Google AdMob)
+- [x] Install expo-ads-admob package
+- [x] Configure AdMob app ID in app.json
+- [x] Create banner ad component
+- [x] Add banner ads to home screen
+- [x] Add banner ads to history screen
+- [x] Create interstitial ad component
+- [x] Add interstitial ads after transactions
+- [x] Test ads in development mode
+- [x] Document AdMob setup instructions for user

@@ -3,8 +3,10 @@ import { ScreenContainer } from "@/components/screen-container";
 import { TotalDisplay } from "@/components/total-display";
 import { Calculator } from "@/components/calculator";
 import { ActionButtons } from "@/components/action-buttons";
+import { BannerAdComponent } from "@/components/banner-ad";
 import { useState, useEffect } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useInterstitialAd } from "@/hooks/use-interstitial-ad";
 
 interface Transaction {
   id: string;
@@ -26,6 +28,7 @@ export default function HomeScreen() {
   const [currentEntry, setCurrentEntry] = useState("");
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [animate, setAnimate] = useState(false);
+  const { showAd } = useInterstitialAd();
 
   // Load data on mount
   useEffect(() => {
@@ -108,6 +111,7 @@ export default function HomeScreen() {
     setCurrentEntry("");
     setAnimate(true);
     setTimeout(() => setAnimate(false), 500);
+    showAd();
   };
 
   const handleSubtract = () => {
@@ -130,6 +134,7 @@ export default function HomeScreen() {
     setCurrentEntry("");
     setAnimate(true);
     setTimeout(() => setAnimate(false), 500);
+    showAd();
   };
 
   const isEntryValid = currentEntry !== "" && parseFloat(currentEntry) > 0;
@@ -161,6 +166,7 @@ export default function HomeScreen() {
           </View>
         </View>
       </ScrollView>
+      <BannerAdComponent position="bottom" />
     </ScreenContainer>
   );
 }
