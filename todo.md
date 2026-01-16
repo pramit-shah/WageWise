@@ -60,3 +60,21 @@
 - [ ] Implement data isolation and security controls
 - [x] Generate custom integration code for each business
 - [x] Add compliance validation (GDPR, SOC2, etc.)
+
+## Project Rename & GitHub Integration
+- [x] Create GitHub repository named "WageWise"
+- [x] Rename project from "Tip Tracker" to "WageWise" in all files
+- [x] Update app name and branding to WageWise
+- [ ] Push all code and documentation to GitHub
+- [ ] Set up GitHub secrets for AdMob API keys
+- [ ] Configure GitHub Actions for CI/CD
+
+## Multi-Currency Support
+- [x] Design currency system architecture
+- [ ] Implement currency selection (USD, EUR, GBP, JPY, INR, CAD, AUD, etc.)
+- [ ] Add real-time exchange rate API integration
+- [ ] Update all calculators to support multiple currencies
+- [ ] Add currency conversion feature
+- [ ] Localize number formatting for different regions
+- [ ] Update API documentation for multi-currency support
+- [ ] Test calculations with various currencies
