@@ -30,3 +30,33 @@
 - [x] Add tip percentage presets (10%, 15%, 18%, 20%)
 - [x] Add multiply/divide operations
 - [x] Improve decimal handling
+
+## Calculator Suite Expansion
+- [x] Document calculator specifications and business logic
+- [x] Create data models for all calculator types
+- [ ] Implement Work Hours Calculator
+- [ ] Implement Hourly Wage Calculator
+- [ ] Implement Overtime Calculator
+- [ ] Implement Tip Split Calculator
+- [ ] Implement Cash Register Calculator
+- [ ] Implement Budget Calculator
+- [ ] Create calculator navigation UI
+- [ ] Test all calculator logic and edge cases
+
+## Premium API Service
+- [x] Document API endpoints and pricing
+- [ ] Implement API authentication with API keys
+- [ ] Create credit/balance system for API usage
+- [ ] Implement usage tracking and rate limiting
+- [ ] Create API billing logic
+- [ ] Build API dashboard for businesses
+- [ ] Add payment integration for API credits
+
+## API Security & Business Verification
+- [x] Create business model verification questionnaire
+- [ ] Implement scoped API key permissions
+- [x] Build business document verification system
+- [x] Create industry-specific API access tiers
+- [ ] Implement data isolation and security controls
+- [x] Generate custom integration code for each business
+- [x] Add compliance validation (GDPR, SOC2, etc.)
