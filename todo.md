@@ -93,3 +93,20 @@
 - [x] Update banner ad configuration with multiple ad unit IDs
 - [x] Implement ad unit rotation for banner ads
 - [x] Test all ad placements
+
+## Critical Bug Fix
+- [ ] Fix app crash on launch (likely native ad issue)
+- [ ] Remove native ad component from home screen
+- [x] Test app stability after fix
+
+## Critical Bug Fix
+- [x] Fix app crash on launch (remove native ad causing crash)
+- [x] Test app stability after fix
+
+## Enhanced Calculator Features
+- [x] Add percentage calculation button (%)
+- [x] Add multiply and divide operations
+- [ ] Add memory functions (M+, M-, MR, MC)
+- [ ] Add calculation history display
+- [x] Add tip percentage presets (10%, 15%, 18%, 20%)
+- [x] Improve decimal handling

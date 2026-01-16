@@ -1,10 +1,9 @@
-import { ScrollView, View } from "react-native";
+import { View, ScrollView, Text } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
 import { TotalDisplay } from "@/components/total-display";
-import { Calculator } from "@/components/calculator";
+import { CalculatorEnhanced } from "@/components/calculator-enhanced";
 import { ActionButtons } from "@/components/action-buttons";
 import { BannerAdComponent } from "@/components/banner-ad";
-import { NativeAdComponent } from "@/components/native-ad";
 import { useState, useEffect } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useInterstitialAd } from "@/hooks/use-interstitial-ad";
@@ -70,18 +69,47 @@ export default function HomeScreen() {
   };
 
   const handleNumberPress = (num: string) => {
-    // Prevent multiple decimal points
-    if (num === "." && currentEntry.includes(".")) {
-      return;
+    setCurrentEntry((prev) => {
+      // Handle quick amount buttons ($5, $10, $20, $50)
+      if (num.length > 1 && !num.includes(".")) {
+        return num;
+      }
+      // Handle decimal point
+      if (num === "." && prev.includes(".")) return prev;
+      // Limit to 2 decimal places
+      if (prev.includes(".")) {
+        const decimalPart = prev.split(".")[1];
+        if (decimalPart && decimalPart.length >= 2 && num !== "00") {
+          return prev;
+        }
+      }
+      // Handle leading zero
+      if (prev === "0" && num !== ".") return num;
+      return prev + num;
+    });
+  };
+
+  const handlePercentage = (percent: number) => {
+    const amount = parseFloat(currentEntry || "0");
+    if (amount > 0) {
+      const tipAmount = (amount * percent) / 100;
+      setCurrentEntry(tipAmount.toFixed(2));
     }
-    // Limit to 2 decimal places
-    if (currentEntry.includes(".")) {
-      const decimalPart = currentEntry.split(".")[1];
-      if (decimalPart && decimalPart.length >= 2 && num !== "00") {
-        return;
+  };
+
+  const handleOperation = (operation: "multiply" | "divide") => {
+    const amount = parseFloat(currentEntry || "0");
+    if (amount > 0) {
+      if (operation === "multiply") {
+        // For multiply, double the current entry
+        const result = amount * 2;
+        setCurrentEntry(result.toFixed(2));
+      } else if (operation === "divide") {
+        // For divide, half the current entry
+        const result = amount / 2;
+        setCurrentEntry(result.toFixed(2));
       }
     }
-    setCurrentEntry((prev) => prev + num);
   };
 
   const handleClear = () => {
@@ -94,48 +122,46 @@ export default function HomeScreen() {
 
   const handleAdd = () => {
     const amount = parseFloat(currentEntry);
-    if (isNaN(amount) || amount <= 0) {
-      return;
+    if (amount > 0) {
+      const newTotal = total + amount;
+      const transaction: Transaction = {
+        id: Date.now().toString(),
+        amount,
+        type: "add",
+        timestamp: new Date().toISOString(),
+        runningTotal: newTotal,
+      };
+      setTotal(newTotal);
+      setTransactions((prev) => [transaction, ...prev]);
+      setCurrentEntry("");
+      setAnimate(true);
+      setTimeout(() => setAnimate(false), 500);
+      
+      // Show interstitial ad every 5 transactions
+      showAd();
     }
-
-    const newTotal = total + amount;
-    const transaction: Transaction = {
-      id: Date.now().toString(),
-      amount,
-      type: "add",
-      timestamp: new Date().toISOString(),
-      runningTotal: newTotal,
-    };
-
-    setTotal(newTotal);
-    setTransactions((prev) => [transaction, ...prev]);
-    setCurrentEntry("");
-    setAnimate(true);
-    setTimeout(() => setAnimate(false), 500);
-    showAd();
   };
 
   const handleSubtract = () => {
     const amount = parseFloat(currentEntry);
-    if (isNaN(amount) || amount <= 0) {
-      return;
+    if (amount > 0) {
+      const newTotal = Math.max(0, total - amount);
+      const transaction: Transaction = {
+        id: Date.now().toString(),
+        amount,
+        type: "subtract",
+        timestamp: new Date().toISOString(),
+        runningTotal: newTotal,
+      };
+      setTotal(newTotal);
+      setTransactions((prev) => [transaction, ...prev]);
+      setCurrentEntry("");
+      setAnimate(true);
+      setTimeout(() => setAnimate(false), 500);
+      
+      // Show interstitial ad every 5 transactions
+      showAd();
     }
-
-    const newTotal = Math.max(0, total - amount);
-    const transaction: Transaction = {
-      id: Date.now().toString(),
-      amount,
-      type: "subtract",
-      timestamp: new Date().toISOString(),
-      runningTotal: newTotal,
-    };
-
-    setTotal(newTotal);
-    setTransactions((prev) => [transaction, ...prev]);
-    setCurrentEntry("");
-    setAnimate(true);
-    setTimeout(() => setAnimate(false), 500);
-    showAd();
   };
 
   const isEntryValid = currentEntry !== "" && parseFloat(currentEntry) > 0;
@@ -151,15 +177,14 @@ export default function HomeScreen() {
             <TotalDisplay amount={total} animate={animate} />
           </View>
 
-          {/* Native ad for higher eCPM */}
-          <NativeAdComponent adUnitId="ca-app-pub-4037933815727275/8132681356" />
-
           <View className="flex-1 justify-center">
-            <Calculator
+            <CalculatorEnhanced
               currentEntry={currentEntry}
               onNumberPress={handleNumberPress}
               onClear={handleClear}
               onBackspace={handleBackspace}
+              onPercentage={handlePercentage}
+              onOperation={handleOperation}
             />
           </View>
 
