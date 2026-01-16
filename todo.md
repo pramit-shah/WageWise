@@ -1,0 +1,65 @@
+# Tip Tracker App - TODO
+
+## Branding
+- [x] Generate custom app logo with money/tip theme
+- [x] Update app.config.ts with app name and logo URL
+- [x] Copy logo to all required asset locations
+
+## Core UI Components
+- [x] Create oval bevel overlay component for total display
+- [x] Build calculator number pad component
+- [x] Implement quick amount preset buttons
+- [x] Create add/subtract toggle button
+- [ ] Design transaction list item component
+
+## Main Screen (Home)
+- [x] Implement total amount display with oval bevel styling
+- [x] Build calculator interface below total display
+- [x] Add number input handling and display
+- [x] Implement add money functionality
+- [x] Implement subtract money functionality
+- [ ] Add transaction preview section (last 3-5 entries)
+- [x] Add smooth animations for total updates
+
+## Data Persistence
+- [x] Set up AsyncStorage for local data storage
+- [x] Create transaction data model
+- [x] Implement save transaction function
+- [x] Implement load transactions on app start
+- [x] Add auto-save on every transaction
+- [x] Ensure data persists when app is closed
+
+## History Screen
+- [x] Create history screen with full transaction list
+- [x] Add date section headers
+- [x] Implement swipe-to-delete for transactions
+- [x] Add clear all history function with confirmation
+- [x] Show daily/weekly summary statistics
+
+## Navigation
+- [x] Add top menu bar with left and right icons
+- [x] Implement history icon button (top left)
+- [x] Implement settings icon button (top right)
+- [x] Set up navigation between screens
+- [x] Update tab bar with appropriate icons
+
+## Settings Screen
+- [x] Create settings screen layout
+- [x] Add clear all data option
+- [x] Add app version and info
+- [ ] Optional: currency selection
+- [ ] Optional: customize quick amount presets
+
+## Polish & Testing
+- [x] Add haptic feedback for button presses
+- [x] Implement smooth animations for amount changes
+- [x] Test data persistence across app restarts
+- [x] Test add/subtract calculations
+- [x] Verify all navigation flows work
+- [x] Test on different screen sizes
+- [x] Ensure proper safe area handling
+
+## Final Delivery
+- [ ] Create checkpoint for Android build
+- [ ] Generate QR code for testing
+- [ ] Prepare download instructions for user
