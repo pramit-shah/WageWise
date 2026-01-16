@@ -15,20 +15,32 @@ if (Platform.OS !== "web") {
 
 interface BannerAdComponentProps {
   position?: "top" | "bottom";
+  adUnitId?: string; // Optional: specify a specific ad unit ID
 }
 
-// Test ad unit IDs (replace with your real IDs after setting up AdMob account)
-const getAdUnitId = () => {
+// Multiple banner ad unit IDs for rotation
+const BANNER_AD_UNITS = [
+  "ca-app-pub-4037933815727275/9828906403", // Banner 1
+  "ca-app-pub-4037933815727275/5506518019", // Banner 2
+  "ca-app-pub-4037933815727275/6914984369", // Banner 3
+];
+
+// Rotate through banner ad units for better fill rate
+const getAdUnitId = (customId?: string) => {
   if (Platform.OS === "web" || !TestIds) return "";
-  return __DEV__
-    ? TestIds.ADAPTIVE_BANNER
-    : Platform.select({
-        ios: "ca-app-pub-4037933815727275/9828906403",
-        android: "ca-app-pub-4037933815727275/9828906403",
-      }) || TestIds.ADAPTIVE_BANNER;
+  
+  // Use custom ID if provided
+  if (customId && !__DEV__) return customId;
+  
+  // In development, use test ads
+  if (__DEV__) return TestIds.ADAPTIVE_BANNER;
+  
+  // In production, rotate through available banner ad units
+  const randomIndex = Math.floor(Math.random() * BANNER_AD_UNITS.length);
+  return BANNER_AD_UNITS[randomIndex];
 };
 
-export function BannerAdComponent({ position = "bottom" }: BannerAdComponentProps) {
+export function BannerAdComponent({ position = "bottom", adUnitId }: BannerAdComponentProps) {
   const insets = useSafeAreaInsets();
 
   // Don't show ads on web
@@ -46,7 +58,7 @@ export function BannerAdComponent({ position = "bottom" }: BannerAdComponentProp
       }}
     >
       <BannerAd
-        unitId={getAdUnitId()}
+        unitId={getAdUnitId(adUnitId)}
         size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
         requestOptions={{
           requestNonPersonalizedAdsOnly: false,

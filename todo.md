@@ -85,3 +85,11 @@
 ## Final AdMob Configuration
 - [x] Update use-interstitial-ad.ts with dedicated Interstitial Ad Unit ID
 - [x] Verify all AdMob IDs are production-ready
+
+## Multi-Ad-Unit Revenue Optimization
+- [x] Create native advanced ad component
+- [x] Add native ad to home screen (above calculator)
+- [x] Add banner ad to settings screen
+- [x] Update banner ad configuration with multiple ad unit IDs
+- [x] Implement ad unit rotation for banner ads
+- [x] Test all ad placements

@@ -1,5 +1,6 @@
 import { Text, View, Pressable, Alert, Platform, Linking } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
+import { BannerAdComponent } from "@/components/banner-ad";
 import { useColors } from "@/hooks/use-colors";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Haptics from "expo-haptics";
@@ -180,6 +181,7 @@ export default function SettingsScreen() {
           </Text>
         </View>
       </View>
+      <BannerAdComponent position="bottom" />
     </ScreenContainer>
   );
 }

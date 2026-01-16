@@ -4,6 +4,7 @@ import { TotalDisplay } from "@/components/total-display";
 import { Calculator } from "@/components/calculator";
 import { ActionButtons } from "@/components/action-buttons";
 import { BannerAdComponent } from "@/components/banner-ad";
+import { NativeAdComponent } from "@/components/native-ad";
 import { useState, useEffect } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useInterstitialAd } from "@/hooks/use-interstitial-ad";
@@ -145,8 +146,13 @@ export default function HomeScreen() {
         contentContainerStyle={{ flexGrow: 1 }}
         showsVerticalScrollIndicator={false}
       >
-        <View className="flex-1 py-4">
-          <TotalDisplay amount={total} animate={animate} />
+        <View className="flex-1 p-4">
+          <View className="mb-6">
+            <TotalDisplay amount={total} animate={animate} />
+          </View>
+
+          {/* Native ad for higher eCPM */}
+          <NativeAdComponent adUnitId="ca-app-pub-4037933815727275/8132681356" />
 
           <View className="flex-1 justify-center">
             <Calculator
